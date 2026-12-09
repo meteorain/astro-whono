@@ -3,11 +3,16 @@ export interface Place {
     location: string; // 中文全称（悬浮提示用）
     lat: number;
     lng: number;
+    date?: string;    // 到访日期：精确到月 "2025-02" 或到天 "2025-02-10"
 }
 
-// 足迹地球的地点。数组顺序 = 我添加地点的先后（从上到下），globe.gl 按此连成旅行路线。
+// 足迹地球的地点。旅行路线（箭头连线）规则：
+// - 有 date 的地点按时间先后连线；同一个月内的，按本文件从上到下的顺序连
+// - 没有 date 的地点照常显示点和名字，但不参与连线
+// - 一个 date 都没填时，按本文件从上到下的顺序连线（旧行为）
+// - 同一城市去过多次，可写多行（各自填日期），地图上只显示一个点，路线会往返
 export const places: Place[] = [
-    { name: "Scottsdale", location: "美国斯科茨代爾", lat: 33.55384, lng: -111.90002 },
+    { name: "Scottsdale", location: "美国斯科茨代尔", lat: 33.55384, lng: -111.90002 },
     { name: "Los Angeles", location: "美国洛杉矶", lat: 34.05632, lng: -118.24923 },
     { name: "Las Vegas", location: "美国拉斯维加斯", lat: 36.11284, lng: -115.17294 },
     { name: "New York", location: "美国纽约", lat: 40.71372, lng: -74.00206 },
@@ -45,38 +50,38 @@ export const places: Place[] = [
     { name: "鹤岗", location: "黑龙江省鹤岗市", lat: 47.28251, lng: 130.26795 },
     { name: "哈尔滨", location: "黑龙江省哈尔滨市", lat: 45.77052, lng: 126.62726 },
     { name: "沈阳", location: "辽宁省沈阳市", lat: 41.79753, lng: 123.4558 },
-    { name: "北京市", location: "北京市", lat: 39.90876, lng: 116.39725 },
+    { name: "北京", location: "北京市", lat: 39.90876, lng: 116.39725 },
     { name: "青岛", location: "山东省青岛市", lat: 36.06211, lng: 120.3192 },
     { name: "南京", location: "江苏省南京市", lat: 32.02525, lng: 118.85342 },
-    { name: "武汉", location: "湖北武汉市", lat: 30.57649, lng: 114.31501 },
+    { name: "武汉", location: "湖北省武汉市", lat: 30.57649, lng: 114.31501 },
     { name: "长沙", location: "湖南省长沙市", lat: 28.21493, lng: 112.92841 },
     { name: "重庆", location: "重庆市", lat: 29.55727, lng: 106.57705 },
     { name: "成都", location: "四川省成都市", lat: 30.65754, lng: 104.06584 },
     { name: "乐山", location: "四川省乐山市", lat: 29.55071, lng: 103.76763 },
     { name: "泸州", location: "四川省泸州市", lat: 28.86776, lng: 105.44295 },
     { name: "阆中", location: "四川省阆中市", lat: 31.57491, lng: 105.97098 },
-    { name: "九寨沟", location: "四川省九寨沟", lat: 33.26715, lng: 103.91916 },
-    { name: "稻城", location: "四川省甘孜稻城", lat: 28.46213, lng: 100.34512 },
+    { name: "九寨沟", location: "四川省九寨沟县", lat: 33.26715, lng: 103.91916 },
+    { name: "稻城", location: "四川省稻城县", lat: 28.46213, lng: 100.34512 },
     { name: "昆明", location: "云南省昆明市", lat: 25.04128, lng: 102.70752 },
     { name: "大理", location: "云南省大理市", lat: 25.6906, lng: 100.16246 },
     { name: "丽江", location: "云南省丽江市", lat: 26.87212, lng: 100.23396 },
-    { name: "香格里拉", location: "云南省迪庆", lat: 27.81048, lng: 99.7056 },
-    { name: "拉萨", location: "西藏省拉萨市", lat: 29.65464, lng: 91.11911 },
-    { name: "西双版纳", location: "云南省西双版纳", lat: 22.00799, lng: 100.81942 },
+    { name: "香格里拉", location: "云南省香格里拉市", lat: 27.81048, lng: 99.7056 },
+    { name: "拉萨", location: "西藏自治区拉萨市", lat: 29.65464, lng: 91.11911 },
+    { name: "西双版纳", location: "云南省西双版纳傣族自治州", lat: 22.00799, lng: 100.81942 },
     { name: "深圳", location: "广东省深圳市", lat: 22.655, lng: 114.07692 },
     { name: "厦门", location: "福建省厦门市", lat: 24.44685, lng: 118.06635 },
     { name: "兴义", location: "贵州省兴义市", lat: 25.0009, lng: 104.91758 },
-    { name: "汕尾", location: "广东省汕头尾", lat: 22.79301, lng: 115.29379 },
+    { name: "汕尾", location: "广东省汕尾市", lat: 22.79301, lng: 115.29379 },
     { name: "汕头", location: "广东省汕头市", lat: 23.35924, lng: 116.70807 },
-    { name: "顺德", location: "广东省佛山市", lat: 22.82828, lng: 113.27119 },
+    { name: "顺德", location: "广东省佛山市顺德区", lat: 22.82828, lng: 113.27119 },
     { name: "三亚", location: "海南省三亚市", lat: 18.21544, lng: 109.50303 },
     { name: "都昌", location: "江西省都昌县", lat: 29.26343, lng: 116.34925 },
     { name: "南昌", location: "江西省南昌市", lat: 28.59012, lng: 115.88871 },
     { name: "常德", location: "湖南省常德市", lat: 29.01317, lng: 111.6797 },
-    { name: "乌鲁木齐", location: "新疆省乌鲁木齐市", lat: 43.82135, lng: 87.39691 },
-    { name: "喀纳斯", location: "新疆省布尔津县", lat: 48.77214, lng: 87.02914 },
-    { name: "那拉提", location: "新疆省新源县", lat: 43.49228, lng: 82.48818 },
-    { name: "特克斯", location: "新疆省特克斯县", lat: 43.20917, lng: 81.82289 },
-    { name: "伊宁", location: "新疆省伊宁市", lat: 43.94187, lng: 81.28452 },
-    { name: "精河", location: "新疆省精河县", lat: 44.60386, lng: 82.87943 },
+    { name: "乌鲁木齐", location: "新疆维吾尔自治区乌鲁木齐市", lat: 43.82135, lng: 87.39691 },
+    { name: "喀纳斯", location: "新疆维吾尔自治区布尔津县", lat: 48.77214, lng: 87.02914 },
+    { name: "那拉提", location: "新疆维吾尔自治区新源县", lat: 43.49228, lng: 82.48818 },
+    { name: "特克斯", location: "新疆维吾尔自治区特克斯县", lat: 43.20917, lng: 81.82289 },
+    { name: "伊宁", location: "新疆维吾尔自治区伊宁市", lat: 43.94187, lng: 81.28452 },
+    { name: "精河", location: "新疆维吾尔自治区精河县", lat: 44.60386, lng: 82.87943 },
 ];

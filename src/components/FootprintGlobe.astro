@@ -1,17 +1,51 @@
 ---
 // 足迹地球（globe.gl）。从主站 liuweinan.com 移植：数据来自 src/data/places.ts，
 // 沉浸式满屏地球当背景；适配 whono 的暗色机制（<html data-theme="dark">）与侧栏布局。
-import { places } from '../data/places';
+import { places, type Place } from '../data/places';
 
-const points = places;
-// 旅行路线：按数组顺序把相邻点连成弧线（跳过重合点）
+// —— 旅行路线（规则见 src/data/places.ts 顶部注释）——
+// date 只接受 "YYYY-MM" 或 "YYYY-MM-DD"；写错直接让构建失败，免得路线悄悄连错。
+const DATE_RE = /^(\d{4})-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/;
+type Stop = Place & { line: number; month: number; day?: number };
+
+const stops: Stop[] = [];
+places.forEach((p, line) => {
+  if (!p.date) return;
+  const m = DATE_RE.exec(p.date);
+  if (!m) throw new Error(`[footprint] ${p.location} 的 date "${p.date}" 格式不对，应为 YYYY-MM 或 YYYY-MM-DD`);
+  stops.push({ ...p, line, month: Number(m[1]) * 12 + Number(m[2]), day: m[3] ? Number(m[3]) : undefined });
+});
+// 按月份排；同月按文件上下行顺序。一个日期都没有时，退回旧行为：整个列表按行顺序连。
+stops.sort((a, b) => a.month - b.month || a.line - b.line);
+const route: Place[] = stops.length ? stops : places;
+
+// 同月内都写到了天、但上下行顺序和日期先后不一致时提醒（仍按上下行连）
+for (let i = 1; i < stops.length; i++) {
+  const a = stops[i - 1]!, b = stops[i]!;
+  if (a.month === b.month && a.day && b.day && b.day < a.day) {
+    console.warn(`[footprint] 同月内按上下行连线：${a.location}(${a.date}) → ${b.location}(${b.date})，日期先后与行序相反，确认是否要调换这两行`);
+  }
+}
+
 const arcs: { startLat: number; startLng: number; endLat: number; endLng: number }[] = [];
-for (let i = 0; i < points.length - 1; i++) {
-  const a = points[i], b = points[i + 1];
-  if (!a || !b) continue;
+for (let i = 0; i < route.length - 1; i++) {
+  const a = route[i]!, b = route[i + 1]!;
   if (a.lat === b.lat && a.lng === b.lng) continue;
   arcs.push({ startLat: a.lat, startLng: a.lng, endLat: b.lat, endLng: b.lng });
 }
+
+// 点 / 标签：同坐标只画一个（重复到访不叠字），悬浮提示列出所有到访日期
+const pointMap = new Map<string, { name: string; lat: number; lng: number; location: string; dates: string[] }>();
+for (const p of places) {
+  const key = `${p.lat},${p.lng}`;
+  const pt = pointMap.get(key) ?? { name: p.name, lat: p.lat, lng: p.lng, location: p.location, dates: [] };
+  if (p.date) pt.dates.push(p.date);
+  pointMap.set(key, pt);
+}
+const points = [...pointMap.values()].map(({ dates, location, ...pt }) => ({
+  ...pt,
+  label: dates.length ? `${location} · ${dates.sort().join('、')}` : location,
+}));
 ---
 
 <div id="footprint-globe" data-points={JSON.stringify(points)} data-arcs={JSON.stringify(arcs)}></div>
@@ -59,7 +93,7 @@ for (let i = 0; i < points.length - 1; i++) {
       .pointLat('lat').pointLng('lng')
       .pointAltitude(0.012)
       .pointRadius(0.5)
-      .pointLabel((d: any) => d.location || d.name)
+      .pointLabel((d: any) => d.label || d.name)
       .htmlElementsData(points)
       .htmlLat('lat').htmlLng('lng')
       .htmlAltitude(0.012)
