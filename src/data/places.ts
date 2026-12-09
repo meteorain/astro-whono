@@ -67,9 +67,9 @@ export const places: Place[] = [
     // —— 2016 ——
     { name: "Paris", location: "法国巴黎", lat: 48.85837, lng: 2.29448, date: "2016-05-28" },
     { name: "Birmingham", location: "英国伯明翰", lat: 52.48624, lng: -1.89040, date: "2016-06-01" },
+    { name: "Manchester", location: "英国曼彻斯特", lat: 53.48709, lng: -2.24341, date: "2016-06-01" },
     { name: "Lake District", location: "英国湖区", lat: 54.38, lng: -2.907, date: "2016-06-02" },
     { name: "Liverpool", location: "英国利物浦", lat: 53.4084, lng: -2.9916, date: "2016-06-03" },
-    { name: "Manchester", location: "英国曼彻斯特", lat: 53.48709, lng: -2.24341, date: "2016-06-04" },
     { name: "București", location: "罗马尼亚布加勒斯特", lat: 44.44676, lng: 26.16234, date: "2016-08-10" },
     { name: "Αθήνα", location: "希腊雅典", lat: 37.98817, lng: 23.72924, date: "2016-09-09" },
     { name: "Budapest", location: "匈牙利布达佩斯", lat: 47.50851, lng: 19.10108, date: "2016-10-01" },
