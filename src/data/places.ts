@@ -84,6 +84,9 @@ export const places: Place[] = [
     { name: "Edinburgh", location: "英国爱丁堡", lat: 55.95464, lng: -3.18783, date: "2017-04-16" },
     { name: "Bath", location: "英国巴斯", lat: 51.37999, lng: -2.31242, date: "2017-04-22" },
     { name: "New York", location: "美国纽约", lat: 40.71372, lng: -74.00206, date: "2017-04-29" },
+    { name: "Lyon", location: "法国里昂", lat: 45.7675, lng: 4.83753, date: "2017-05-26" },
+    { name: "Marseille", location: "法国马赛", lat: 43.30122, lng: 5.37583, date: "2017-05-27" },
+    { name: "Nice", location: "法国尼斯", lat: 43.71696, lng: 7.25481, date: "2017-05-28" },
     { name: "الرياض", location: "沙特阿拉伯利雅得", lat: 24.75175, lng: 47.2555, date: "2017-06-20" },
     { name: "دبي", location: "阿联酋迪拜", lat: 25.25981, lng: 55.39528, date: "2017-08-18" },
     { name: "Bamako", location: "马里巴马科", lat: 12.67196, lng: -7.34111, date: "2017-09-28" },
@@ -221,8 +224,4 @@ export const places: Place[] = [
     { name: "贵阳", location: "贵州省贵阳市", lat: 26.647, lng: 106.63, date: "2026-11-19" },
     { name: "北京", location: "北京市", lat: 39.90876, lng: 116.39725, date: "2026-11-30" },
     { name: "成都", location: "四川省成都市", lat: 30.65754, lng: 104.06584, date: "2026-12-03" },
-    // —— 记不清时间（只显示点，不连线）——
-    { name: "Lyon", location: "法国里昂", lat: 45.7675, lng: 4.83753 },
-    { name: "Marseille", location: "法国马赛", lat: 43.30122, lng: 5.37583 },
-    { name: "Nice", location: "法国尼斯", lat: 43.71696, lng: 7.25481 },
 ];
